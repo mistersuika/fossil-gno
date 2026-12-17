@@ -1,0 +1,60 @@
+.lab-shell { min-height: 100vh; background: var(--background); color: var(--foreground); }
+.lab-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 32px clamp(24px, 4vw, 64px); border-bottom: 1px solid var(--border); }
+.lab-kicker, .lab-marker, .lab-label { display: block; color: var(--subtle); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+.lab-header h1 { margin: 10px 0 8px; font-size: clamp(30px, 4vw, 50px); }
+.lab-header p { margin: 0; color: var(--muted); font-size: 13px; }
+.lab-marker { white-space: nowrap; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-btn); }
+.lab-workspace { display: grid; grid-template-columns: minmax(260px, 312px) minmax(0, 1fr); min-height: calc(100vh - 145px); }
+.lab-sidebar { padding: 28px 24px 48px; border-right: 1px solid var(--border); }
+.lab-label { margin: 0 0 12px; }
+.lab-sidebar select, .lab-sidebar textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--background); color: var(--foreground); font-size: 13px; }
+.lab-sidebar textarea { resize: vertical; line-height: 1.6; }
+.lab-sidebar select { margin-bottom: 24px; }
+.lab-page-list { display: grid; margin: 0 0 32px; border-top: 1px solid var(--border); }
+.lab-page-list button { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--border); color: var(--muted); text-align: left; background: transparent; font-size: 13px; }
+.lab-page-list button[aria-current="page"] { color: var(--foreground); }
+.lab-page-list button:hover { color: var(--foreground); }
+.lab-page-list small { flex: none; color: var(--subtle); font-size: 11px; }
+.lab-help { margin: -10px 0 30px; color: var(--subtle); font-size: 11px; }
+.lab-review-options { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 25px; }
+.lab-review-options button, .lab-export button, .lab-segment button { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--background); color: var(--muted); font-size: 11px; text-transform: uppercase; }
+.lab-review-options button[aria-pressed="true"], .lab-segment button[aria-pressed="true"] { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
+.lab-review-options button:hover, .lab-export button:hover, .lab-segment button:hover { border-color: var(--border-strong); }
+.lab-export { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+.lab-stage { min-width: 0; }
+.lab-stage-toolbar { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; padding: 14px 24px; border-bottom: 1px solid var(--border); }
+.lab-stage-toolbar > span { margin-left: auto; color: var(--subtle); font-size: 11px; }
+.lab-toolbar-page { display: inline-flex; align-items: center; gap: 7px; color: var(--subtle); font-size: 11px; text-transform: uppercase; }
+.lab-toolbar-page select { max-width: 155px; min-height: 34px; padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--background); color: var(--foreground); font-size: 12px; text-transform: none; }
+.lab-expand { min-height: 34px; padding: 5px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-btn); background: var(--background); color: var(--foreground); font-size: 11px; }
+.lab-expand:hover { background: var(--surface); }
+.lab-review-link { color: var(--foreground); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.lab-review-link:hover { color: var(--muted); }
+.lab-segment { display: inline-flex; gap: 5px; }
+.lab-canvas { display: flex; justify-content: center; align-items: flex-start; overflow: auto; min-height: 700px; padding: 24px; background: var(--surface); }
+.lab-frame-wrap { flex: none; }
+.lab-frame { transform-origin: top left; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--background); }
+.lab-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.lab-expanded .lab-header, .lab-expanded .lab-sidebar { display: none; }
+.lab-expanded .lab-workspace { display: block; min-height: 100vh; }
+.lab-expanded .lab-stage-toolbar { position: sticky; top: 0; z-index: 10; background: var(--background); }
+.lab-expanded .lab-canvas { min-height: calc(100vh - 66px); }
+@media (max-width: 880px) { .lab-workspace { display: flex; flex-direction: column; }.lab-stage { order: 0; }.lab-sidebar { order: 1; border-right: 0; border-top: 1px solid var(--border); }.lab-page-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }.lab-canvas { min-height: 0; } }
+@media (max-width: 520px) { .lab-header { align-items: start; flex-direction: column; gap: 8px; padding: 18px 16px; }.lab-header h1 { font-size: 28px; }.lab-header p { font-size: 12px; }.lab-marker { display: none; }.lab-sidebar { padding: 28px 16px 40px; }.lab-page-list { grid-template-columns: 1fr; }.lab-stage-toolbar { gap: 10px; padding: 12px 16px; }.lab-stage-toolbar > span { margin-left: 0; }.lab-toolbar-page select { max-width: 150px; }.lab-canvas { padding: 16px; } }
+
+/* Design Lab uses the same typographic and monochrome controls as the pages. */
+.lab-shell { font-family: var(--font-martian); font-stretch: 87.5%; }
+.lab-header { align-items: start; padding-block: 40px; border-bottom-color: var(--foreground); }
+.lab-header h1 { font-size: clamp(38px, 4vw, 64px); font-weight: 300; font-stretch: 100%; letter-spacing: -.055em; }
+.lab-kicker, .lab-marker, .lab-label { font-size: 10px; font-weight: 500; font-stretch: 75%; }
+.lab-marker, .lab-sidebar select, .lab-sidebar textarea,
+.lab-review-options button, .lab-export button, .lab-segment button,
+.lab-toolbar-page select, .lab-expand, .lab-frame { border-radius: 0; }
+.lab-page-list button { min-height: 48px; font-size: 12px; }
+.lab-page-list button[aria-current="page"] { padding-left: 10px; border-left: 2px solid var(--foreground); background: var(--surface); }
+.lab-page-list small { font-size: 9px; font-stretch: 75%; }
+.lab-review-options button[aria-pressed="true"], .lab-segment button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+.lab-stage-toolbar { border-bottom-color: var(--foreground); }
+.lab-canvas { background: var(--surface); }
+.lab-frame { border-color: var(--foreground); }
+@media (max-width: 520px) { .lab-header { padding-block: 20px; }.lab-header h1 { font-size: 34px; } }

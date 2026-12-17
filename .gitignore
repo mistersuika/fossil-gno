@@ -1,0 +1,43 @@
+# Dependencies, build products and platform metadata
+node_modules/
+.next/
+.next-*/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+dist/
+out/
+.vercel/
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.tmp
+# Local credentials, chain state and vote backups
+.env*
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.mnemonic
+*.seed
+.gno/
+.gnoland/
+.gnorkey/
+wallets/
+keys/
+secrets/
+backups/
+*.json
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
+# Private working notes and tool state
+.agents/
+.codex/
+.claude/
+AGENTS.md
+*.jsonl
